@@ -1,44 +1,46 @@
-<x-franchisee-layout>
-    <x-slot name="header">Dashboard Cabang {{ Auth::user()->franchisee->name ?? '' }}</x-slot>
+@extends('franchisee.layouts.app')
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-            <div class="text-gray-500">Pendapatan Hari Ini</div>
-            <div class="text-3xl font-bold text-green-600">
-                Rp {{ number_format($dailyRevenue, 0, ',', '.') }}
-            </div>
+@section('title', 'Dashboard Cabang')
+
+@section('content')
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Pendapatan Hari Ini -->
+        <div class="bg-green-100 p-6 rounded-xl shadow-md border-b-4 border-green-600">
+            <p class="text-sm font-medium text-gray-600">Pendapatan Hari Ini</p>
+            <p class="text-4xl font-extrabold text-green-800 mt-1">
+                Rp {{ number_format($stats['daily_revenue'] ?? 0, 0, ',', '.') }}
+            </p>
         </div>
 
-        <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-            <div class="text-gray-500">Pendapatan Bulan Ini</div>
-            <div class="text-3xl font-bold text-blue-600">
-                Rp {{ number_format($monthlyRevenue, 0, ',', '.') }}
-            </div>
+        <!-- Card 2: Stok Utama -->
+        <div class="bg-indigo-100 p-6 rounded-xl shadow-md border-b-4 border-indigo-500">
+            <p class="text-sm font-medium text-gray-600">Stok Utama (Pisang)</p>
+            <p class="text-4xl font-extrabold text-indigo-800 mt-1">
+                {{ $stats['stock_pisang'] ?? 0 }} pcs
+            </p>
+        </div>
+
+        <!-- Card 3: Status Order Terakhir -->
+        <div class="bg-yellow-100 p-6 rounded-xl shadow-md border-b-4 border-yellow-500">
+            <p class="text-sm font-medium text-gray-600">Status Order Terakhir</p>
+            <p class="text-xl font-extrabold text-yellow-800 mt-3">
+                {{ $stats['last_order_status'] ?? 'N/A' }}
+            </p>
         </div>
     </div>
-
-    <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-        <h3 class="text-xl font-semibold mb-4">Stok Bahan Baku</h3>
-        <table class="min-w-full divide-y divide-gray-200">
-            <thead class="bg-gray-50">
-                <tr>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Item</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stok</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Unit</th>
-                </tr>
-            </thead>
-            <tbody class="bg-white divide-y divide-gray-200">
-                @foreach ($inventory as $item)
-                    <tr>
-                        <td class="px-6 py-4 whitespace-nowrap">{{ $item->item_name }}</td>
-                        <td class="px-6 py-4 whitespace-nowrap font-bold">{{ $item->stock }}</td>
-                        <td class="px-6 py-4 whitespace-nowrap">{{ $item->unit }}</td>
-                    </tr>
-                @endforeach
-            </tbody>
-        </table>
-        @if($inventory->isEmpty())
-            <p class="mt-4 text-gray-500">Belum ada stok bahan baku terdaftar.</p>
-        @endif
+    
+    <div class="mt-8">
+        <h3 class="text-xl font-semibold mb-4">Operasi Cepat</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <a href="{{ route('franchise.pos.index') }}" class="block p-4 bg-gray-50 hover:bg-gray-100 rounded-lg shadow-sm border text-center font-medium">
+                Mulai POS Baru
+            </a>
+            <a href="{{ route('franchise.orders.create') }}" class="block p-4 bg-gray-50 hover:bg-gray-100 rounded-lg shadow-sm border text-center font-medium">
+                Ajukan Order Stok
+            </a>
+            <a href="{{ route('franchise.sales.index') }}" class="block p-4 bg-gray-50 hover:bg-gray-100 rounded-lg shadow-sm border text-center font-medium">
+                Riwayat Penjualan
+            </a>
+        </div>
     </div>
-</x-franchisee-layout>
+@endsection

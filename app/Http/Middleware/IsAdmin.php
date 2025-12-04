@@ -17,7 +17,7 @@ class IsAdmin
     public function handle(Request $request, Closure $next): Response
     {
         // Pastikan user sudah login DAN role-nya adalah 'admin'
-        if (Auth::check() && Auth::user()->roles === 'admin') {
+        if (Auth::check() && Auth::user()->role === 'admin') {
             return $next($request);
         }
 

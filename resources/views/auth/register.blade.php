@@ -9,7 +9,7 @@
 <body class="bg-gray-100 flex items-center justify-center min-h-screen">
     <div class="w-full max-w-lg">
         <div class="bg-white shadow-xl rounded-xl p-8 space-y-6 border-t-4 border-green-500">
-            <h2 class="text-2xl font-bold text-center text-gray-800">Daftar Akun Cabang (Franchisee)</h2>
+            <h2 class="text-2xl font-bold text-center text-gray-800">Daftar Akun Cabang (Franchise)</h2>
             
             @if ($errors->any())
                 <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-3 rounded-md">

@@ -17,7 +17,7 @@ class IsFranchisee
     public function handle(Request $request, Closure $next): Response
     {
         // Pastikan user sudah login DAN role-nya adalah 'franchisee'
-        if (Auth::check() && Auth::user()->roles === 'franchisee') {
+        if (Auth::check() && Auth::user()->role === 'franchisee') {
             return $next($request);
         }
 

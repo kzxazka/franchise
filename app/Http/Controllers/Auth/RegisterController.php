@@ -47,7 +47,7 @@ class RegisterController extends Controller
         Auth::login($user);
 
         return $this->redirectToDashboard();
-    }   
+    }
     
     /**
      * Helper: Redirect user ke dashboard yang sesuai.
