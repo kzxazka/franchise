@@ -3,7 +3,7 @@
 @section('title', 'Riwayat Order Stok Bahan Baku')
 
 @section('content')
-    <a href="{{ route('franchise.orders.create') }}" class="inline-block bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg mb-6 shadow-md transition duration-150">
+    <a href="{{ route('franchisee.orders.create') }}" class="inline-block bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg mb-6 shadow-md transition duration-150">
         + Buat Order Stok Baru
     </a>
 
@@ -21,7 +21,7 @@
                 <p class="text-sm text-gray-600">Tanggal Order: {{ $order->created_at->format('d M Y H:i') }}</p>
                 
                 <div class="mt-3">
-                    <a href="{{ route('franchise.orders.show', $order) }}" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">Lihat Detail Order</a>
+                    <a href="{{ route('franchisee.orders.show', $order) }}" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">Lihat Detail Order</a>
                 </div>
             </div>
         @empty

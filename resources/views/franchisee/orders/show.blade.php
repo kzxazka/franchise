@@ -47,7 +47,7 @@
         </div>
 
         <div class="pt-4 border-t">
-            <a href="{{ route('franchise.orders.index') }}" class="inline-flex items-center text-indigo-600 hover:text-indigo-800">
+            <a href="{{ route('franchisee.orders.index') }}" class="inline-flex items-center text-indigo-600 hover:text-indigo-800">
                 &larr; Kembali ke Riwayat Order
             </a>
         </div>

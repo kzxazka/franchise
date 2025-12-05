@@ -13,7 +13,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'roles',
+        'role',
         'franchisee_id',
     ];
 
@@ -25,12 +25,12 @@ class User extends Authenticatable
     // Cek apakah role == admin
     public function isAdmin()
     {
-        return $this->roles === 'admin';
+        return $this->role === 'admin';
     }
 
     // Cek apakah role == franchisee
     public function isFranchisee()
     {
-        return $this->roles === 'franchisee';
+        return $this->role === 'franchisee';
     }
 }

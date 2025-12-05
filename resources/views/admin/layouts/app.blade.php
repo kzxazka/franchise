@@ -15,6 +15,10 @@
                 <a href="{{ route('admin.dashboard') }}" class="block p-2 rounded hover:bg-yellow-200 transition">Dashboard</a>
                 <a href="{{ route('admin.franchisees.index') }}" class="block p-2 rounded hover:bg-yellow-200 transition">Manajemen Franchisee</a>
                 <a href="{{ route('admin.products.index') }}" class="block p-2 rounded hover:bg-yellow-200 transition">Manajemen Produk</a>
+                <a href="{{ route('admin.orders.index') }}" class="block p-2 rounded hover:bg-yellow-200 transition">Persetujuan Order</a>
+                <a href="{{ route('admin.applications.index') }}" class="block p-2 rounded hover:bg-yellow-200 transition">Kelola Aplikasi Baru</a>
+                <a href="{{ route('admin.users.index') }}" class="block p-2 rounded hover:bg-yellow-200 transition">Manajemen User & Akun</a>
+                
             </nav>
             <form action="{{ route('logout') }}" method="POST" class="mt-8">
                 @csrf

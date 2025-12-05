@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Tambah Franchisee Baru')
+@section('title', 'Tambah Franchise Baru')
 
 @section('content')
     <form action="{{ route('admin.franchisees.store') }}" method="POST" class="space-y-4">
@@ -26,7 +26,7 @@
 
         <div class="pt-4">
             <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition duration-150">
-                Simpan Franchisee
+                Simpan Franchise
             </button>
             <a href="{{ route('admin.franchisees.index') }}" class="ml-4 text-gray-600 hover:text-gray-900">Batal</a>
         </div>

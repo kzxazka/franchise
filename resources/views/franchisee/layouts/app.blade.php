@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Franchisee - @yield('title')</title>
+    <title>Franchise - @yield('title')</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-100">
@@ -12,10 +12,10 @@
         <aside class="w-64 bg-green-700 text-white p-4 shadow-2xl">
             <h1 class="text-2xl font-bold mb-8 border-b border-green-600 pb-4">Cabang Pisang Tanduk</h1>
             <nav class="space-y-2">
-                <a href="{{ route('franchise.dashboard') }}" class="block p-2 rounded hover:bg-green-600 transition">Dashboard</a>
-                <a href="{{ route('franchise.pos.index') }}" class="block p-2 rounded hover:bg-green-600 transition">Point of Sale (POS)</a>
-                <a href="{{ route('franchise.orders.index') }}" class="block p-2 rounded hover:bg-green-600 transition">Order Stok Bahan Baku</a>
-                <a href="{{ route('franchise.sales.index') }}" class="block p-2 rounded hover:bg-green-600 transition">Riwayat Penjualan</a>
+                <a href="{{ route('franchisee.dashboard') }}" class="block p-2 rounded hover:bg-green-600 transition">Dashboard</a>
+                <a href="{{ route('franchisee.pos.index') }}" class="block p-2 rounded hover:bg-green-600 transition">Point of Sale (POS)</a>
+                <a href="{{ route('franchisee.orders.index') }}" class="block p-2 rounded hover:bg-green-600 transition">Order Stok Bahan Baku</a>
+                <a href="{{ route('franchisee.sales.index') }}" class="block p-2 rounded hover:bg-green-600 transition">Riwayat Penjualan</a>
             </nav>
             <form action="{{ route('logout') }}" method="POST" class="mt-8">
                 @csrf

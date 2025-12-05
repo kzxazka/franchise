@@ -22,6 +22,6 @@ class IsAdmin
         }
 
         // Jika tidak valid, redirect ke route 'home'
-        return redirect()->route('home');
+        return redirect('/')->with('error', 'Akses ditolak.');
     }
 }

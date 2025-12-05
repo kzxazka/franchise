@@ -27,7 +27,7 @@
 
         <div class="pt-4">
             <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition duration-150">
-                Perbarui Franchisee
+                Perbarui Franchise
             </button>
             <a href="{{ route('admin.franchisees.index') }}" class="ml-4 text-gray-600 hover:text-gray-900">Batal</a>
         </div>

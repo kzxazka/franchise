@@ -86,7 +86,7 @@
                         </div>
 
                         <!-- Card 2: Paket Premium (Paling Direkomendasikan) -->
-                        <div class="p-8 bg-indigo-50 rounded-2xl shadow-2xl border-t-4 border-indigo-600 transform scale-[1.05]">
+                        <div class="p-8 bg-indigo-50 rounded-2xl shadow-2xl border-t-4 border-yellow-600 transform scale-[1.05]">
                             <p class="text-xs font-bold text-white bg-red-600 px-3 py-1 rounded-full inline-block mb-3">BEST VALUE</p>
                             <h4 class="text-3xl font-bold text-indigo-700 mb-3">Paket Premium (Full Setup)</h4>
                             <p class="text-xl text-red-500 font-extrabold mb-4">Total Investasi</p>
@@ -100,7 +100,7 @@
                                 <li>✓ Pelatihan Karyawan & Marketing Kit Digital</li>
                                 <li>✓ Akses Penuh Sistem SIM Franchise</li>
                             </ul>
-                            <a href="{{ route('register') }}" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl font-semibold shadow-lg transition">
+                            <a href="{{ route('register') }}" class="w-full bg-yellow-600 hover:bg-yellow-700 text-white py-3 rounded-xl font-semibold shadow-md">
                                 Daftar & Mulai Sekarang
                             </a>
                         </div>

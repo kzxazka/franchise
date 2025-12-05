@@ -9,21 +9,15 @@ use Illuminate\Validation\ValidationException;
 
 class LoginController extends Controller
 {
-    /**
-     * Show login form
-     */
+    // ... (showLoginForm dan login tetap sama)
     public function showLoginForm()
     {
         if (Auth::check()) {
             return $this->redirectToDashboard();
         }
-
         return view('auth.login');
     }
 
-    /**
-     * Handle login request
-     */
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -33,39 +27,16 @@ class LoginController extends Controller
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
-            return $this->redirectToDashboard();
+            // Panggil fungsi redirect yang aman
+            return $this->redirectToDashboard(); 
         }
 
         throw ValidationException::withMessages([
             'email' => __('auth.failed'),
         ]);
     }
-
-    /**
-     * Redirect user based on role
-     */
-    protected function redirectToDashboard()
-    {
-        $user = Auth::user();
-
-        if (!$user) {
-            return redirect('/');
-        }
-
-        if ($user->isAdmin()) {
-            return redirect()->route('admin.dashboard');
-        }
-
-        if ($user->isFranchisee()) {
-            return redirect()->route('franchise.dashboard');
-        }
-
-        return redirect('/');
-    }
-
-    /**
-     * Logout handler
-     */
+    
+    // ... (logout tetap sama)
     public function logout(Request $request)
     {
         Auth::logout();
@@ -73,6 +44,28 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
+        return redirect('/');
+    }
+
+    /**
+     * Helper: Redirect user ke dashboard yang sesuai berdasarkan role.
+     * Menggunakan URL eksplisit untuk menghindari race condition saat route cache belum stabil.
+     */
+    protected function redirectToDashboard()
+    {
+        $user = Auth::user();
+        
+        if (! $user) {
+            return redirect('/');
+        }
+        
+        // Cek role langsung dari attribute
+        if ($user->role === 'admin') {
+            return redirect('/admin/dashboard'); 
+        } elseif ($user->role === 'franchisee') {
+            return redirect('/franchisee/dashboard');
+        }
+        
         return redirect('/');
     }
 }

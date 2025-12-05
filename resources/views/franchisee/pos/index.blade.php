@@ -37,7 +37,7 @@
         <!-- Cart (Kanan) -->
         <div class="p-6 bg-gray-50 rounded-xl shadow-lg border-2 border-green-200 h-fit sticky top-4">
             <h3 class="text-xl font-semibold mb-4 text-gray-800">Keranjang Belanja</h3>
-            <form action="{{ route('franchise.pos.checkout') }}" method="POST">
+            <form action="{{ route('franchisee.pos.checkout') }}" method="POST">
                 @csrf
                 <div id="cart-list" class="space-y-3 mb-6 min-h-20 max-h-96 overflow-y-auto">
                     <p id="empty-cart-message" class="text-gray-500 text-sm">Keranjang masih kosong.</p>
